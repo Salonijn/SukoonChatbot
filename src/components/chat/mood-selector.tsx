@@ -16,6 +16,7 @@ export function MoodSelector({ onSelect }: MoodSelectorProps) {
           {moodOptions.map(({ mood, label, emoji }) => (
             <Button
               key={mood}
+              suppressHydrationWarning
               variant="ghost"
               className="flex flex-col h-auto p-2 gap-1"
               onClick={() => onSelect(mood, label)}

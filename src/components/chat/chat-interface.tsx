@@ -94,6 +94,7 @@ export function ChatInterface() {
       <div className="p-4 bg-background/30 backdrop-blur-lg border-t border-white/10">
         <form onSubmit={handleSubmit} className="flex items-center gap-2">
           <Input
+            suppressHydrationWarning
             type="text"
             placeholder="Type your message..."
             value={input}
@@ -101,7 +102,7 @@ export function ChatInterface() {
             disabled={isLoading || currentMood === null}
             className="flex-1 bg-card/80 text-card-foreground placeholder:text-card-foreground/60 border-0 focus-visible:ring-2 focus-visible:ring-ring ring-offset-0"
           />
-          <Button type="submit" size="icon" disabled={isLoading || !input.trim()}>
+          <Button suppressHydrationWarning type="submit" size="icon" disabled={isLoading || !input.trim()}>
             {isLoading ? (
               <LoaderCircle className="animate-spin" />
             ) : (

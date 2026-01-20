@@ -50,16 +50,11 @@ const analyzeUserEmotionalTonePrompt = ai.definePrompt({
   name: 'analyzeUserEmotionalTonePrompt',
   input: {schema: AnalyzeUserEmotionalToneInputSchema},
   output: {schema: AnalyzeUserEmotionalToneOutputSchema},
-  prompt: `You are an AI-powered emotional tone analyzer. Analyze the user's message below and determine their emotional state. Also, suggest how the chatbot should adapt its response based on the emotional tone.
+  prompt: `You are an AI-powered emotional tone analyzer. Analyze the user's message below and determine their emotional state. Also, suggest how the chatbot should adapt its response based on the detected emotional tone.
 
 User Message: {{{message}}}
 
-Respond with an emotional tone and suggested adaptation for the chatbot to handle the emotion appropriately.
-
-Output in JSON format.
-
-Emotional Tone: {emotionalTone}
-Suggested Response Adaptation: {suggestedResponseAdaptation}`,
+Your response must be in a valid JSON format.`,
 });
 
 const analyzeUserEmotionalToneFlow = ai.defineFlow(

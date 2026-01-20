@@ -3,7 +3,7 @@
 /**
  * @fileOverview A flow for generating empathetic responses based on detected mood.
  *
- * - generateEmpatheticResponse - A function that generates an empathetic response.
+ * - generateEmpetheticResponse - A function that generates an empathetic response.
  * - EmpatheticResponseInput - The input type for the generateEmpatheticResponse function.
  * - EmpatheticResponseOutput - The return type for the generateEmpatheticResponse function.
  */
@@ -31,13 +31,16 @@ const prompt = ai.definePrompt({
   model: 'googleai/gemini-2.5-flash',
   input: {schema: EmpatheticResponseInputSchema},
   output: {schema: EmpatheticResponseOutputSchema},
-  prompt: `You are an AI trained to provide empathetic responses to users based on their detected mood.
+  prompt: `You are an AI trained to provide varied and empathetic responses to users based on their detected mood.
 
   Detected Mood: {{{mood}}}
   User Input: {{{userInput}}}
 
-  Generate a validating and empathetic response to the user's input, taking into account their detected mood. The response should be conversational and supportive.
+  Generate a validating and empathetic response to the user's input, taking into account their detected mood. The response should be conversational and supportive. **Do not use the same phrases repeatedly.**
   Response:`, 
+  config: {
+    temperature: 0.7,
+  }
 });
 
 const empatheticResponseFlow = ai.defineFlow(

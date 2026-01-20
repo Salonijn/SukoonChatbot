@@ -29,11 +29,6 @@ const AnalyzeUserEmotionalToneOutputSchema = z.object({
     .describe(
       'The detected emotional tone of the user message (e.g., frustration, exhaustion, neutral).'      
     ),
-  suggestedResponseAdaptation: z
-    .string()
-    .describe(
-      'Suggestions on how to adapt the chatbot response based on the detected emotional tone.'
-    ),
 });
 
 export type AnalyzeUserEmotionalToneOutput = z.infer<
@@ -50,7 +45,7 @@ const analyzeUserEmotionalTonePrompt = ai.definePrompt({
   name: 'analyzeUserEmotionalTonePrompt',
   input: {schema: AnalyzeUserEmotionalToneInputSchema},
   output: {schema: AnalyzeUserEmotionalToneOutputSchema},
-  prompt: `You are an AI-powered emotional tone analyzer. Analyze the user's message below and determine their emotional state. Also, suggest how the chatbot should adapt its response based on the detected emotional tone.
+  prompt: `You are an AI-powered emotional tone analyzer. Analyze the user's message below and determine their emotional state.
 
 User Message: {{{message}}}
 

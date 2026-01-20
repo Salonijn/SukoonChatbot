@@ -1,6 +1,7 @@
 "use server";
 
 import { analyzeUserEmotionalTone } from "@/ai/flows/analyze-user-emotional-tone";
+import { generateEmpatheticResponse } from "@/ai/flows/generate-empathetic-response";
 import { crisisHelplines, exercises, music, videos } from "@/lib/data";
 
 export type AIResponse = {
@@ -33,7 +34,11 @@ export async function getAiResponse(
   }
 
   try {
-    const { emotionalTone, suggestedResponseAdaptation } = await analyzeUserEmotionalTone({ message });
+    const { emotionalTone } = await analyzeUserEmotionalTone({ message });
+    const { empatheticResponse } = await generateEmpatheticResponse({
+      mood: emotionalTone,
+      userInput: message,
+    });
 
     let component;
 
@@ -58,7 +63,7 @@ export async function getAiResponse(
     return {
       id,
       role: "bot",
-      text: suggestedResponseAdaptation,
+      text: empatheticResponse,
       component,
     };
 

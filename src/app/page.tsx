@@ -8,7 +8,7 @@ export default function Home() {
         <div className="container mx-auto flex items-center gap-3">
           <Logo className="h-7 w-7 text-primary-foreground" />
           <h1 className="text-xl font-bold text-primary-foreground font-headline">
-            Serene Student
+            Sukoon
           </h1>
         </div>
       </header>

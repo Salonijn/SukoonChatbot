@@ -12,7 +12,7 @@ import { moodOptions } from "@/lib/data";
 const initialMessage: Message = {
   id: "initial",
   role: "bot",
-  text: "Hello! I'm Serene, your student well-being companion. How are you feeling today?",
+  text: "Hello! I'm Sukoon, your student well-being companion. How are you feeling today?",
   component: {
     type: "mood",
   },

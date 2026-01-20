@@ -43,10 +43,11 @@ export async function getAiResponse(
       case "frustration":
       case "stress":
         const contentOptions = [
-            { type: "videos", data: videos },
-            { type: "exercise", data: exercises[0] }
+          { type: "videos", data: [videos[message.length % videos.length]] },
+          { type: "exercise", data: exercises[message.length % exercises.length] }
         ];
-        component = contentOptions[Math.floor(Math.random() * contentOptions.length)];
+        // Use a deterministic method to avoid hydration errors from Math.random()
+        component = contentOptions[message.length % contentOptions.length];
         break;
       case "sadness":
       case "anxiety":
